@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-card">
+    <div class="section-title">
+        <h3>Approval Rules</h3>
+        <p class="text-muted">Configure multi-level and conditional approval flow</p>
+    </div>
+
+    <form method="post" action="/approval-rules/{{ admin.id }}">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="is_manager_approver" id="is_manager_approver"
+                    {% if rule.is_manager_approver %}checked{% endif %}>
+                    <label class="form-check-label" for="is_manager_approver">Manager Approver</label>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="finance_required" id="finance_required"
+                    {% if rule.finance_required %}checked{% endif %}>
+                    <label class="form-check-label" for="finance_required">Finance Required</label>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="director_required" id="director_required"
+                    {% if rule.director_required %}checked{% endif %}>
+                    <label class="form-check-label" for="director_required">Director Required</label>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Rule Type</label>
+                <select name="rule_type" class="form-control custom-input">
+                    <option value="normal" {% if rule.rule_type == 'normal' %}selected{% endif %}>Normal</option>
+                    <option value="percentage" {% if rule.rule_type == 'percentage' %}selected{% endif %}>Percentage</option>
+                    <option value="specific" {% if rule.rule_type == 'specific' %}selected{% endif %}>Specific Approver</option>
+                    <option value="hybrid" {% if rule.rule_type == 'hybrid' %}selected{% endif %}>Hybrid</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Percentage Value</label>
+                <input type="number" step="1" name="percentage_value" value="{{ rule.percentage_value or 60 }}" class="form-control custom-input">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Specific Approver Role</label>
+                <select name="specific_approver_role" class="form-control custom-input">
+                    <option value="manager" {% if rule.specific_approver_role == 'manager' %}selected{% endif %}>Manager</option>
+                    <option value="finance" {% if rule.specific_approver_role == 'finance' %}selected{% endif %}>Finance</option>
+                    <option value="director" {% if rule.specific_approver_role == 'director' %}selected{% endif %}>Director</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-primary custom-btn">Save Rules</button>
+        <a href="/admin/{{ admin.id }}" class="btn btn-secondary custom-btn">Back</a>
+    </form>
+</div>
+
+{% endblock %}

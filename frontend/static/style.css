@@ -1,0 +1,18 @@
+body {
+    background-color: #f4f6f9;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.table {
+    background: white;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}

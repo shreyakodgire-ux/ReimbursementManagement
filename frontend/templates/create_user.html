@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create User</h2>
+<form method="post" action="/create-user/{{ admin.id }}">
+    <input type="text" name="name" class="form-control mb-2" placeholder="Name" required>
+    <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+    <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+
+    <select name="role" class="form-control mb-2" required>
+        <option value="employee">Employee</option>
+        <option value="manager">Manager</option>
+        <option value="finance">finance</option>
+        <option value="director">Director</option>
+    </select>
+
+    <select name="manager_id" class="form-control mb-2">
+        <option value="">Select Manager</option>
+        {% for m in managers %}
+        <option value="{{ m.id }}">{{ m.name }}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-primary">Create</button>
+</form>
+{% endblock %}

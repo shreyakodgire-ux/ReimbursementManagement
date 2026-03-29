@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Employee Dashboard</h2>
+<p>Welcome, {{ user.name }}</p>
+
+<a href="/submit-expense/{{ user.id }}" class="btn btn-success mb-3">Submit Expense</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Status</th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.amount }} {{ e.currency }}</td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

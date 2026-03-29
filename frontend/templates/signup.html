@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Company Signup</h2>
+<form method="post" action="/signup">
+    <input type="text" name="company_name" class="form-control mb-2" placeholder="Company Name" required>
+    <input type="text" name="country" class="form-control mb-2" placeholder="Country" required>
+    <input type="text" name="currency" class="form-control mb-2" placeholder="Currency (e.g. INR)" required>
+    <input type="text" name="admin_name" class="form-control mb-2" placeholder="Admin Name" required>
+    <input type="email" name="email" class="form-control mb-2" placeholder="Admin Email" required>
+    <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+    <button class="btn btn-primary">Signup</button>
+</form>
+<a href="/login">Already have an account?</a>
+{% endblock %}

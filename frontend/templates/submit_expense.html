@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Submit Expense</h2>
+
+<form id="expenseForm">
+    <input type="number" id="employee_id" placeholder="Employee ID" required><br><br>
+    <input type="number" id="amount" placeholder="Amount" required><br><br>
+    <input type="text" id="currency" placeholder="Currency" value="INR" required><br><br>
+    <input type="text" id="category" placeholder="Category" required><br><br>
+    <textarea id="description" placeholder="Description"></textarea><br><br>
+    <input type="date" id="expense_date" required><br><br>
+    <button type="submit">Submit Expense</button>
+</form>
+
+<p id="expenseMsg"></p>
+
+<script>
+document.getElementById("expenseForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const payload = {
+        employee_id: parseInt(document.getElementById("employee_id").value),
+        amount: parseFloat(document.getElementById("amount").value),
+        currency: document.getElementById("currency").value,
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value,
+        expense_date: document.getElementById("expense_date").value
+    };
+
+    const res = await fetch("/expenses/submit", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    document.getElementById("expenseMsg").innerText = data.message || data.detail;
+});
+</script>
+
+{% endblock %}

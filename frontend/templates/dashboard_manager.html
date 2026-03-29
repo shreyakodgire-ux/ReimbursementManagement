@@ -1,0 +1,86 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+<h2>Manager Dashboard</h2>
+<p>Welcome, {{ user.name }}</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Approval ID</th>
+        <th>Expense ID</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for a in approvals %}
+    <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.expense_id }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+            <form method="post" action="/approval-action/{{ a.id }}">
+                <input type="text" name="comment" class="form-control mb-1" placeholder="Comment">
+                <button name="action" value="approve" class="btn btn-success btn-sm">Approve</button>
+                <button name="action" value="reject" class="btn btn-danger btn-sm">Reject</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %} -->
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Manager Dashboard</h2>
+
+<input type="number" id="approver_id" placeholder="Enter Your User ID">
+<button onclick="loadPendingApprovals()">Load Pending Approvals</button>
+
+<div id="pendingList"></div>
+
+<script>
+async function loadPendingApprovals() {
+    const approverId = document.getElementById("approver_id").value;
+    const res = await fetch(`/approvals/pending/${approverId}`);
+    const data = await res.json();
+
+    let html = "";
+    data.pending_expenses.forEach(exp => {
+        html += `
+            <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+                <p><b>Expense ID:</b> ${exp.expense_id}</p>
+                <p><b>Employee:</b> ${exp.employee_name}</p>
+                <p><b>Amount:</b> ${exp.amount} ${exp.currency}</p>
+                <p><b>Category:</b> ${exp.category}</p>
+                <p><b>Description:</b> ${exp.description || ""}</p>
+                <p><b>Date:</b> ${exp.expense_date}</p>
+
+                <input type="text" id="comment_${exp.expense_id}" placeholder="Comment">
+                <button onclick="takeAction(${exp.expense_id}, ${approverId}, 'approve')">Approve</button>
+                <button onclick="takeAction(${exp.expense_id}, ${approverId}, 'reject')">Reject</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("pendingList").innerHTML = html;
+}
+
+async function takeAction(expenseId, approverId, action) {
+    const comment = document.getElementById(`comment_${expenseId}`).value;
+
+    const res = await fetch(`/approvals/${expenseId}/action`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            approver_id: approverId,
+            action: action,
+            comment: comment
+        })
+    });
+
+    const data = await res.json();
+    alert(data.message || data.detail);
+    loadPendingApprovals();
+}
+</script>
+
+{% endblock %}
